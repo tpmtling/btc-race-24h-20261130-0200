@@ -8,10 +8,15 @@
 // baseline loses money on this window. So this bot trades rarely and only
 // when a move is already strong:
 //
-//   - Entry: when the 30-minute return reaches +50 bps, the bot buys with
+//   - Entry: when the 30-minute return reaches +55 bps, the bot buys with
 //     all its cash. A 30-minute move that big is the start of one of the
 //     window's real legs, not the 1-minute noise (whose standard deviation
 //     is under 7 bps). While flat it does nothing at all.
+//     The +55 bp level sits inside the profitable plateau the build-time
+//     grid found (+45 to +55 bps all clear on both dev windows), one step
+//     stricter than the original +50: it waits for the leg to prove itself
+//     a little longer before committing, at the cost of a slightly later
+//     fill on the same move.
 //   - Exit: it rides the leg until either the price falls 100 bps below
 //     the highest close since entry (a wide trailing stop, so a normal
 //     pullback inside a rally does not shake it out) or the 30-minute
@@ -35,7 +40,7 @@ import { runBars, type Bar, type BarsState, type BuyInput, type SellInput } from
 
 const SYMBOL = 'CBBTC';
 /** 30-minute return (bps) that opens a position. */
-const ENTRY_BPS = 50;
+const ENTRY_BPS = 55;
 /** 30-minute return (bps) that closes a position on a sharp reversal. */
 const REVERSAL_BPS = -80;
 /** Trailing stop (bps) below the highest close since entry. */
